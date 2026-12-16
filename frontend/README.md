@@ -6,7 +6,6 @@ Interface utilisateur du projet RAG-Muffin.
 
 - Node.js 22+
 - npm 11+
-- Backend Spring Boot lancé sur `http://localhost:8080` (pour la génération API)
 
 ## Installation
 
@@ -24,29 +23,24 @@ L'application est accessible sur `http://localhost:4200/` avec hot reload.
 
 ## Génération du client API (OpenAPI)
 
-Les services et modèles Angular sont générés automatiquement depuis la spec OpenAPI du backend. Les fichiers générés sont dans `src/app/api/` (ignorés par git).
+Les services et modèles Angular sont générés depuis la spec OpenAPI du backend, dans `src/api/backend/`. Ils sont
+commités : le frontend compile sans lancer le backend.
 
-**Prérequis** : le backend doit tourner (`http://localhost:8080`).
+Il faut les régénérer après chaque modification d'un contrôleur, d'un DTO ou d'un endpoint côté backend :
 
 ```bash
+# Depuis le backend lancé sur http://localhost:8080
 npm run generate:api
+
+# Ou depuis la spec écrite par ./mvnw verify, sans lancer le backend
+npm run generate:api -- --input ../backend/target/openapi.json
 ```
-
-Cette commande :
-
-1. Récupère la spec OpenAPI depuis `http://localhost:8080/v3/api-docs`
-2. Génère les services, modèles et interfaces TypeScript dans `src/app/api/`
-
-**Quand régénérer ?**
-
-- Après chaque modification d'un contrôleur, DTO ou endpoint côté backend
-- Après un `git pull` si le backend a changé
 
 **Configuration** : voir `ng-openapi-gen.json` à la racine du projet.
 
 ## Vérification des traductions (i18n)
 
-Vérifie la cohérence entre les fichiers de traduction (`public/assets/i18n/*.json`) et le code source.
+Vérifie la cohérence entre les fichiers de traduction (`src/i18n/*.json`) et le code source.
 
 ```bash
 npm run check:i18n

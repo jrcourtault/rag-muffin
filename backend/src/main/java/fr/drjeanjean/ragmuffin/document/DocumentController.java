@@ -31,7 +31,7 @@ public class DocumentController {
     private final DocumentService documentService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER', 'EDITOR')")
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER', 'EDITOR')")
     @Operation(operationId = "uploadDocument")
     public DocumentResponse upload(
             @PathVariable UUID workspaceId,
@@ -42,7 +42,7 @@ public class DocumentController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER', 'EDITOR')"
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER', 'EDITOR')"
             + " and @securityService.documentBelongsToWorkspace(#id, #workspaceId)")
     @Operation(operationId = "updateDocument")
     public DocumentResponse update(
@@ -54,7 +54,7 @@ public class DocumentController {
     }
 
     @GetMapping
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')")
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')")
     @Operation(operationId = "listDocuments")
     public Page<DocumentResponse> list(@PathVariable UUID workspaceId,
                                        @RequestParam(required = false) String name,
@@ -68,7 +68,7 @@ public class DocumentController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')"
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')"
             + " and @securityService.documentBelongsToWorkspace(#id, #workspaceId)")
     @Operation(operationId = "getDocument")
     public DocumentResponse get(@PathVariable UUID workspaceId, @PathVariable UUID id) {
@@ -77,7 +77,7 @@ public class DocumentController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER', 'EDITOR')"
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER', 'EDITOR')"
             + " and @securityService.documentBelongsToWorkspace(#id, #workspaceId)")
     @Operation(operationId = "deleteDocument")
     public void delete(@PathVariable UUID workspaceId, @PathVariable UUID id) {
@@ -85,7 +85,7 @@ public class DocumentController {
     }
 
     @GetMapping("/{id}/download")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')"
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')"
             + " and @securityService.documentBelongsToWorkspace(#id, #workspaceId)")
     @Operation(operationId = "downloadDocument")
     public ResponseEntity<Resource> download(@PathVariable UUID workspaceId, @PathVariable UUID id) {

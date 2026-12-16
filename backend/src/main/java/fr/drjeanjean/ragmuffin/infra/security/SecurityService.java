@@ -26,7 +26,7 @@ public class SecurityService {
         return jwtService.hasIdpRole(IdpRole.ADMIN);
     }
 
-    public boolean workspaceIsEnableAndHasRole(UUID workspaceId, String... allowedRoles) {
+    public boolean workspaceIsEnabledAndHasRole(UUID workspaceId, String... allowedRoles) {
         var user = userService.findOptionalByIdpIdAndWorkspaceId(getIdpId(), workspaceId);
         if (user.isEmpty()) {
             return false;

@@ -10,7 +10,6 @@ import {ChunkCard} from '@/components/chunk-card/chunk-card';
 import {Spinner} from '@/components/spinner/spinner';
 import {RagControllerService} from '@/api/backend/services/rag-controller.service';
 import {WorkspaceSelectionService} from '@/services/workspace-selection.service';
-import {ToastService} from '@/services/toast.service';
 import {SearchResponse} from '@/api/backend/models/search-response';
 import {RAG_QUERY_REWRITING_DEFAULT} from '@/constants';
 import {Subtitle} from '@/components/subtitle/subtitle';
@@ -32,7 +31,6 @@ import {Subtitle} from '@/components/subtitle/subtitle';
 export class Search {
   private ragController = inject(RagControllerService);
   private workspaceSelection = inject(WorkspaceSelectionService);
-  private toast = inject(ToastService);
 
   query = signal('');
   response = signal<SearchResponse | null>(null);
@@ -53,8 +51,6 @@ export class Search {
         workspaceId,
         body: {question: q, queryRewriting: this.queryRewriting()},
       }));
-    } catch {
-      this.toast.error();
     } finally {
       this.loading.set(false);
     }

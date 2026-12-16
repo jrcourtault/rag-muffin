@@ -20,7 +20,7 @@ public class LlmConfigController {
     private final LlmConfigService llmConfigService;
 
     @GetMapping
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER')")
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER')")
     @Operation(operationId = "getLlmConfig")
     public LlmConfigResponse getLlmConfig(@PathVariable UUID workspaceId) {
         var llmConfig = llmConfigService.get(workspaceId);
@@ -28,7 +28,7 @@ public class LlmConfigController {
     }
 
     @PutMapping
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER')")
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER')")
     @Operation(operationId = "updateLlmConfig")
     public LlmConfigResponse updateLlmConfig(@PathVariable UUID workspaceId,
                                              @Valid @RequestBody UpdateLlmConfigRequest request) {

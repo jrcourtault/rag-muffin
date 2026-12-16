@@ -27,7 +27,7 @@ public class UserController {
     private final SecurityService securityService;
 
     @GetMapping("/me")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')")
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')")
     @Operation(operationId = "getMe")
     public UserResponse getMe(@PathVariable UUID workspaceId) {
         var user = userService.findByIdpIdAndWorkspaceId(securityService.getIdpId(), workspaceId);
@@ -35,7 +35,7 @@ public class UserController {
     }
 
     @PostMapping
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER')")
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER')")
     @Operation(operationId = "createUser")
     public UserResponse createUser(@PathVariable UUID workspaceId,
                                    @Valid @RequestBody CreateUserRequest request) {
@@ -44,7 +44,7 @@ public class UserController {
     }
 
     @GetMapping
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER')")
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER')")
     @Operation(operationId = "listUsers")
     public Page<UserResponse> listUsers(@PathVariable UUID workspaceId,
                                         @RequestParam(required = false) String email,
@@ -57,7 +57,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER')"
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER')"
             + " and @securityService.userBelongsToWorkspace(#id, #workspaceId)")
     @Operation(operationId = "getUser")
     public UserResponse getUser(@PathVariable UUID workspaceId, @PathVariable UUID id) {
@@ -66,7 +66,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER')"
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER')"
             + " and @securityService.userBelongsToWorkspace(#id, #workspaceId)"
             + " and @securityService.targetUserIsNotOwner(#id)")
     @Operation(operationId = "updateUser")
@@ -77,7 +77,7 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER')"
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER')"
             + " and @securityService.userBelongsToWorkspace(#id, #workspaceId)"
             + " and @securityService.targetUserIsNotOwner(#id)")
     @Operation(operationId = "deleteUser")
