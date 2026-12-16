@@ -3,7 +3,7 @@
 > AI-powered document assistant for French SMEs — ask questions, get sourced answers from your own files.
 
 [![CI](https://github.com/jrcourtault/rag-muffin/actions/workflows/ci.yml/badge.svg)](https://github.com/jrcourtault/rag-muffin/actions/workflows/ci.yml)
-![Status](https://img.shields.io/badge/status-active%20development-yellow)
+![Status](https://img.shields.io/badge/status-no%20longer%20developed-lightgrey)
 ![Java](https://img.shields.io/badge/Java-25-blue)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-green)
 ![Angular](https://img.shields.io/badge/Angular-21-red)
@@ -141,15 +141,33 @@ All other services (PostgreSQL, Qdrant, ActiveMQ, Tika, Mailpit, Keycloak) are a
 
 ## Getting Started
 
-See **[INSTALL-dev.md](INSTALL-dev.md)** for development setup. A production installation guide will come with the
-production deployment (see [Roadmap](#roadmap)).
+See **[INSTALL-dev.md](INSTALL-dev.md)** for development setup. There is no production setup: the project has only been
+run in a development environment (see [Status and known limitations](#status-and-known-limitations)).
 
 Once the dev setup is complete, open [http://localhost:4200](http://localhost:4200) and log in with the seeded admin
 account: `admin@rag-muffin.fr` / `admin` (see [INSTALL-dev.md](INSTALL-dev.md#first-admin-user)).
 
 ---
 
-## Roadmap
+## Status and known limitations
+
+RAG-Muffin is no longer under active development. The limitations below are known and left as they are.
+
+### Known limitations
+
+- **No evaluation of retrieval quality** — there is no annotated question set and no Recall@k / MRR figures, so the
+  gain from reranking and query rewriting is not measured
+- **Single-turn chat** — one question, one answer: no conversation history, no streaming, and the answer is shown as
+  plain text (the Markdown produced by the LLM is not rendered)
+- **Database connection held during LLM calls** — the connection is not released while waiting for the LLM, so under
+  load slow answers could exhaust the pool
+- **Keycloak calls inside a database transaction** — when user creation is rolled back, the Keycloak account remains;
+  it is reused if the creation is retried
+- **No frontend tests** — only the backend is tested
+- **No Docker images for the backend and the frontend** — only the infrastructure services run in Docker
+- **No production setup** — the project has only been run in a development environment
+
+### Ideas not implemented
 
 - **Shared public corpora** — regulations and standards served across all workspaces of a vertical
 - **PostgreSQL Row-Level Security** — database-level workspace isolation, in addition to the application checks
@@ -158,8 +176,6 @@ account: `admin@rag-muffin.fr` / `admin` (see [INSTALL-dev.md](INSTALL-dev.md#fi
 - **Accounting anomaly detection** — flag anomalies in accounting documents for the Experts-comptables vertical
 - **Production deployment** — Traefik reverse proxy with automatic HTTPS
 - **Monitoring** — Grafana, Prometheus and Loki
-- **Database connection handling during LLM calls** — release the connection while waiting for the LLM, so that slow
-  answers cannot exhaust the pool
 
 ---
 
