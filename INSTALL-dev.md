@@ -199,8 +199,8 @@ This user can log into the application and manage workspaces and verticals. The 
 ## Start the Frontend
 
 ```bash
-# Install dependencies and generate the API client (first time only)
-cd frontend && npm install && npm run generate:api
+# Install dependencies (first time only)
+cd frontend && npm install
 
 # Start the dev server (hot reload)
 cd frontend && ng serve

@@ -1,8 +1,5 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Generated API client (ng-openapi-gen)
-/src/api/backend
-
 # Compiled output
 /dist
 /tmp

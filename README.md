@@ -147,6 +147,20 @@ run in a development environment (see [Status and known limitations](#status-and
 Once the dev setup is complete, open [http://localhost:4200](http://localhost:4200) and log in with the seeded admin
 account: `admin@rag-muffin.fr` / `admin` (see [INSTALL-dev.md](INSTALL-dev.md#first-admin-user)).
 
+### Docker images
+
+The backend and the frontend each have a Dockerfile. In development they run on the host: `docker-compose-dev.yml`
+only starts the infrastructure services.
+
+```bash
+docker build -t rag-muffin-backend backend
+docker build -t rag-muffin-frontend frontend
+```
+
+The backend image is configured through environment variables (for example `SPRING_DATASOURCE_URL` or
+`APP_QDRANT_HOST`) and stores uploaded files in `/data/uploads`. The frontend image is built with the production
+environment (`src/environments/environment.prod.ts`) and served by nginx.
+
 ---
 
 ## Status and known limitations
@@ -164,7 +178,6 @@ RAG-Muffin is no longer under active development. The limitations below are know
 - **Keycloak calls inside a database transaction** — when user creation is rolled back, the Keycloak account remains;
   it is reused if the creation is retried
 - **No frontend tests** — only the backend is tested
-- **No Docker images for the backend and the frontend** — only the infrastructure services run in Docker
 - **No production setup** — the project has only been run in a development environment
 
 ### Ideas not implemented
