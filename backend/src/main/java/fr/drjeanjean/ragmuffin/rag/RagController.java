@@ -21,14 +21,14 @@ public class RagController {
     private final RagService ragService;
 
     @PostMapping("/ask")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')")
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')")
     @Operation(operationId = "askQuestion")
     public AskResponse ask(@PathVariable UUID workspaceId, @Valid @RequestBody AskRequest request) {
         return ragService.ask(request.question(), workspaceId, request.queryRewriting());
     }
 
     @PostMapping("/search")
-    @PreAuthorize("@securityService.workspaceIsEnableAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')")
+    @PreAuthorize("@securityService.workspaceIsEnabledAndHasRole(#workspaceId, 'OWNER', 'EDITOR', 'VIEWER')")
     @Operation(operationId = "searchDocuments")
     public SearchResponse search(@PathVariable UUID workspaceId, @Valid @RequestBody SearchRequest request) {
         return ragService.search(request.question(), workspaceId, request.queryRewriting());
