@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: rag-muffin
+  profiles:
+    default: dev
+  threads:
+    virtual:
+      enabled: true
+  web:
+    error: # Messages d'erreur => on ne veut pas afficher les stacktraces et les messages d'erreur de hibernate par exemple (sinon on affiche les requetes qui posent pb car on donne des infos sur les tables)
+      include-message: never
+      include-stacktrace: never
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 55MB
+  data:
+    web:
+      pageable:
+        default-page-size: 10
+        max-page-size: 100
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+  jms:
+    template:
+      session:
+        transacted: true # Le message JMS part au commit de la transaction en base, et il est annulé en cas de rollback
+
+app:
+  cleanup:
+    cron: "0 0 2 * * *"
+    error-retention-days: 7
+    pending-timeout: 6h
+    pending-cron: "0 */15 * * * *"
+  upload:
+    # PDF : pdf
+    # Texte : txt, md, csv, tsv, rtf, html, htm, xml, json, yaml, yml, log
+    # Word / Writer : docx, doc, docm, dotm, odt
+    # PowerPoint / Impress : pptx, ppt, pptm, ppsx, pps, ppsm, potm, odp
+    # Excel / Calc : xlsx, xls, xlsm, xltx, ods
+    allowed-extensions: pdf,txt,md,csv,tsv,rtf,html,htm,xml,json,yaml,yml,log,docx,doc,docm,dotm,odt,pptx,ppt,pptm,ppsx,pps,ppsm,potm,odp,xlsx,xls,xlsm,xltx,ods
+  # Timeouts de l'ingestion : larges, car une réponse trop lente fait rejouer tout le document
+  tika:
+    timeout: 10m # l'OCR d'un gros scan peut prendre plusieurs minutes
+  embedding:
+    timeout: 5m # un lot de 32 chunks peut être long sur CPU
+  qdrant:
+    timeout: 2m
+  llm:
+    timeout: 2m # par appel : une question avec reformulation fait deux appels
+  reranker:
+    timeout: 1m # le cross-encoder peut être lent sur CPU quand il y a beaucoup de candidats
+  keycloak:
+    timeout: 30s # par appel : l'envoi de l'email de vérification passe par le SMTP de Keycloak
+  llm-url:
+    # https + nom de domaine : refuse les IP, localhost et les noms internes (protection SSRF)
+    allowed-pattern: '^https://([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?(/[^?#\s]*)?$'
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - prometheus
