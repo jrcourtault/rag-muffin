@@ -4,7 +4,7 @@
 
 - Docker Desktop (with Docker Model Runner enabled)
 - Java 25
-- Maven
+- Node.js 22+ (with npm)
 
 ### Docker Desktop RAM
 
@@ -181,7 +181,7 @@ Browse available models: `docker model list` after pulling, or check Docker Hub.
 ## Start the Backend
 
 ```bash
-cd backend && mvn spring-boot:run
+cd backend && ./mvnw spring-boot:run
 ```
 
 ## First admin user
@@ -203,7 +203,7 @@ This user can log into the application and manage workspaces and verticals. The 
 cd frontend && npm install
 
 # Start the dev server (hot reload)
-cd frontend && ng serve
+cd frontend && npm start
 ```
 
 The frontend runs outside Docker with hot reload. Open [http://localhost:4200](http://localhost:4200).
