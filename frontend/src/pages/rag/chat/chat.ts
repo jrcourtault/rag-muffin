@@ -12,7 +12,6 @@ import {ChunkCard} from '@/components/chunk-card/chunk-card';
 import {Spinner} from '@/components/spinner/spinner';
 import {RagControllerService} from '@/api/backend/services/rag-controller.service';
 import {WorkspaceSelectionService} from '@/services/workspace-selection.service';
-import {ToastService} from '@/services/toast.service';
 import {AskResponse} from '@/api/backend/models/ask-response';
 import {RAG_QUERY_REWRITING_DEFAULT} from '@/constants';
 
@@ -34,7 +33,6 @@ import {RAG_QUERY_REWRITING_DEFAULT} from '@/constants';
 export class Chat {
   private ragController = inject(RagControllerService);
   private workspaceSelection = inject(WorkspaceSelectionService);
-  private toast = inject(ToastService);
 
   question = signal('');
   response = signal<AskResponse | null>(null);
@@ -56,8 +54,6 @@ export class Chat {
         body: {question: q, queryRewriting: this.queryRewriting()},
       });
       this.response.set(result);
-    } catch {
-      this.toast.error();
     } finally {
       this.loading.set(false);
     }
